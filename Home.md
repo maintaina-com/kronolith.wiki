@@ -92,10 +92,18 @@ A ResourceCalendar should normally be changed by changing the events booking the
 
 A ResourceGroupCalendar aggregates multiple ResourceCalendars.
 
-### EventHandlers
+### PSR-14 Event Dispatching
 
-EventHandlers handle changes to events and their related side effects. 
-- An Event is PUT (created or updated) 
+Changes to Calendar events are implemented as PSR-14 Events/Messages (Event Dispatching).
+
+Kronolith gets a ListenerProvider and processing of changes is implemented as a cascade of Events/Messages
+
+- An Event is PUT (created or updated)
+  - Access Check
+  - Check if it is a CREATE or UPDATE
+  - Get Diff
+  - Identify new, modified or removed alarms, tags, attendees, resources and shoot appropriate new events
+
 - An Event is DELETEd (removed)
 
 EventHandlers may have registered listeners which react on messages.
